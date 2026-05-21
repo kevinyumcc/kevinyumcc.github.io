@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北斗國小 | Beidou Elementary School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: white;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav li {
+            border-right: 1px solid var(--border);
+        }
+
+        nav li:last-child {
+            border-right: none;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--bg-light);
+            color: var(--secondary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        section {
+            margin: 60px 0;
+        }
+
+        section h2 {
+            font-size: 2em;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+        }
+
+        section h3 {
+            font-size: 1.3em;
+            color: var(--text-dark);
+            margin: 20px 0 15px 0;
+        }
+
+        section p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* Introduction Section */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .intro-card {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .intro-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+
+        /* Facilities Grid */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .facility-item {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .facility-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(30, 64, 175, 0.2);
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .resource-link {
+            display: block;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .resource-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(30, 64, 175, 0.2);
+        }
+
+        /* News Section */
+        .news-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .news-item {
+            background: var(--bg-light);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .news-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .news-date {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .news-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .news-item a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .news-description {
+            color: var(--text-light);
+            margin-top: 8px;
+            font-size: 0.95em;
+        }
+
+        /* Wikipedia Section */
+        .wikipedia-box {
+            background: #f0f4f8;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid var(--primary);
+            margin-top: 20px;
+        }
+
+        .wikipedia-source {
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .wikipedia-source a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .wikipedia-source a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+            border-top: 3px solid var(--secondary);
+        }
+
+        footer p {
+            color: #d1d5db;
+            margin-bottom: 8px;
+        }
+
+        /* Hidden Language */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header .subtitle {
+                font-size: 1em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav li {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            nav li:last-child {
+                border-bottom: none;
+            }
+
+            section h2 {
+                font-size: 1.5em;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lang-toggle {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="switchLang('zh')">中文</button>
+        <button class="lang-btn" onclick="switchLang('en')">English</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1 lang="zh">北斗國民小學</h1>
+        <h1 lang="en" class="hidden">Beidou Elementary School</h1>
+        <p class="subtitle" lang="zh">培育品德、激發潛能、樂在學習</p>
+        <p class="subtitle" lang="en" class="hidden">Building Character • Unleashing Potential • Joyful Learning</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#intro" lang="zh">學校介紹</a><a href="#intro" lang="en" class="hidden">About Us</a></li>
+            <li><a href="#news" lang="zh">最新消息</a><a href="#news" lang="en" class="hidden">News</a></li>
+            <li><a href="#wikipedia" lang="zh">校史資訊</a><a href="#wikipedia" lang="en" class="hidden">History</a></li>
+            <li><a href="#contact" lang="zh">聯絡我們</a><a href="#contact" lang="en" class="hidden">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="intro">
+            <h2 lang="zh">學校基本介紹</h2>
+            <h2 lang="en" class="hidden">About Beidou Elementary School</h2>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3 lang="zh">📍 地理位置</h3>
+                    <h3 lang="en" class="hidden">📍 Location</h3>
+                    <p lang="zh">位於彰化縣北斗鎮，交通便利，校園環境優美。</p>
+                    <p lang="en" class="hidden">Located in Beidou Township, Changhua County, with convenient transportation and beautiful campus environment.</p>
+                </div>
+
+                <div class="intro-card">
+                    <h3 lang="zh">🎓 教育願景</h3>
+                    <h3 lang="en" class="hidden">🎓 Educational Vision</h3>
+                    <p lang="zh">以學生為中心，發展多元課程，培養21世紀核心素養。</p>
+                    <p lang="en" class="hidden">Centered on students, developing diverse curricula, and fostering 21st-century competencies.</p>
+                </div>
+
+                <div class="intro-card">
+                    <h3 lang="zh">👥 師資團隊</h3>
+                    <h3 lang="en" class="hidden">👥 Faculty</h3>
+                    <p lang="zh">擁有專業、充滿熱情的教師團隊，致力於學生全面發展。</p>
+                    <p lang="en" class="hidden">Professional and passionate faculty dedicated to students' comprehensive development.</p>
+                </div>
+            </div>
+
+            <h3 lang="zh">學校特色</h3>
+            <h3 lang="en" class="hidden">School Highlights</h3>
+            <p lang="zh">北斗國小創校於1898年，校園面積約3公頃，位於彰化縣北斗鎮市區。校園內保有三棵彰化縣政府列管的百年老樹，承載著學校一百多年的教育發展史。致力於提供優質教育環境，以品德教育為基礎，結合學科學習與生活體驗，培養學生具備國際視野、創新思維和社會責任感。</p>
+            <p lang="en" class="hidden">Founded in 1898, Beidou Elementary School covers an area of approximately 3 hectares, located in the downtown area of Beidou Township, Changhua County. The campus preserves three heritage trees over a century old, managed by the Changhua County Government. Dedicated to providing quality education with character education as its foundation, combining academic learning with life experiences to develop students with international perspectives, innovative thinking, and social responsibility.</p>
+
+            <h3 lang="zh">🏛️ 校內設施</h3>
+            <h3 lang="en" class="hidden">🏛️ Campus Facilities</h3>
+            <div class="facilities-grid">
+                <div class="facility-item">
+                    <span lang="zh">📺 視聽教室</span>
+                    <span lang="en" class="hidden">📺 Audiovisual Classroom</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">🏘️ 兒童館</span>
+                    <span lang="en" class="hidden">🏘️ Children's Center</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">📚 圖書館閱讀區</span>
+                    <span lang="en" class="hidden">📚 Library Reading Area</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">🤝 會議室</span>
+                    <span lang="en" class="hidden">🤝 Conference Room</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">⚽ 運動會練習場</span>
+                    <span lang="en" class="hidden">⚽ Sports Field</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">💻 電腦教室</span>
+                    <span lang="en" class="hidden">💻 Computer Lab</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">🔬 自然教室</span>
+                    <span lang="en" class="hidden">🔬 Science Lab</span>
+                </div>
+                <div class="facility-item">
+                    <span lang="zh">🎭 舞蹈教室</span>
+                    <span lang="en" class="hidden">🎭 Dance Studio</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news">
+            <h2 lang="zh">📰 最新消息</h2>
+            <h2 lang="en" class="hidden">📰 Latest News</h2>
+
+            <ul class="news-list">
+                <li class="news-item">
+                    <div class="news-date" lang="zh">2026年5月18日</div>
+                    <div class="news-date" lang="en" class="hidden">May 18, 2026</div>
+                    <a href="https://bdes.chc.edu.tw/posts/2385" target="_blank" lang="zh">恭喜本校樂樂棒球隊勇奪2026三商盃優勝</a>
+                    <a href="https://bdes.chc.edu.tw/posts/2385" target="_blank" lang="en" class="hidden">Beidou Teeball Teams Win 2026 Championship</a>
+                    <p class="news-description" lang="zh">北斗A、北斗B參加2026三商盃Teeball全國樂樂棒球錦標賽-中區預賽，雙雙以三勝一敗的優異成績，勇奪優勝（第五名）。</p>
+                    <p class="news-description" lang="en" class="hidden">Both Beidou A and B teams achieved excellent results with 3 wins and 1 loss at the 2026 Regional Tournament, securing the championship position.</p>
+                </li>
+
+                <li class="news-item">
+                    <div class="news-date" lang="zh">2026年5月15日</div>
+                    <div class="news-date" lang="en" class="hidden">May 15, 2026</div>
+                    <a href="https://bdes.chc.edu.tw/posts/2382" target="_blank" lang="zh">恭喜本校學生參加「115年度Cool English英聽王」獲獎</a>
+                    <a href="https://bdes.chc.edu.tw/posts/2382" target="_blank" lang="en" class="hidden">Students Win Cool English Listening Champion Award</a>
+                    <p class="news-description" lang="zh">本校學生在115年度Cool English英聽王比賽中表現優異，榮獲英聽王獎。</p>
+                    <p class="news-description" lang="en" class="hidden">Our students demonstrated outstanding performance and won the Cool English Listening Champion Award.</p>
+                </li>
+
+                <li class="news-item">
+                    <div class="news-date" lang="zh">2026年5月12日</div>
+                    <div class="news-date" lang="en" class="hidden">May 12, 2026</div>
+                    <a href="https://bdes.chc.edu.tw/posts/2373" target="_blank" lang="zh">本校學生參加115年度語文競賽初賽榮獲佳績</a>
+                    <a href="https://bdes.chc.edu.tw/posts/2373" target="_blank" lang="en" class="hidden">Students Excel in Language Arts Competition</a>
+                    <p class="news-description" lang="zh">本校學生在115年度語文競賽初賽中表現優異，榮獲多項佳績。</p>
+                    <p class="news-description" lang="en" class="hidden">Our students achieved excellent results in the Language Arts Competition preliminary round.</p>
+                </li>
+
+                <li class="news-item">
+                    <div class="news-date" lang="zh">2026年5月10日</div>
+                    <div class="news-date" lang="en" class="hidden">May 10, 2026</div>
+                    <a href="https://bdes.chc.edu.tw/posts/2372" target="_blank" lang="zh">本校學生參加115年國小盃民俗體育運動錦標賽榮獲佳績</a>
+                    <a href="https://bdes.chc.edu.tw/posts/2372" target="_blank" lang="en" class="hidden">Students Achieve Success in Folk Sports Championship</a>
+                    <p class="news-description" lang="zh">本校學生在115年國小盃民俗體育運動錦標賽中表現傑出，展現優秀的運動精神。</p>
+                    <p class="news-description" lang="en" class="hidden">Our students demonstrated outstanding performance in the Elementary School Cup Folk Sports Championship.</p>
+                </li>
+
+                <li class="news-item">
+                    <div class="news-date" lang="zh">2026年5月8日</div>
+                    <div class="news-date" lang="en" class="hidden">May 8, 2026</div>
+                    <a href="https://bdes.chc.edu.tw/posts/2381" target="_blank" lang="zh">「守住一個心願　從選擇開始」寫作比賽歡迎參加</a>
+                    <a href="https://bdes.chc.edu.tw/posts/2381" target="_blank" lang="en" class="hidden">Creative Writing Competition: Invitation to Participate</a>
+                    <p class="news-description" lang="zh">歡迎全校學生踴躍報名參加「守住一個心願　從選擇開始」寫作比賽。</p>
+                    <p class="news-description" lang="en" class="hidden">All students are encouraged to participate in the creative writing competition.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Wikipedia Section -->
+        <section id="wikipedia">
+            <h2 lang="zh">🏫 校史資訊</h2>
+            <h2 lang="en" class="hidden">🏫 School History</h2>
+
+            <div class="wikipedia-box">
+                <p class="wikipedia-source" lang="zh">資訊來源：<a href="https://zh.wikipedia.org/zh-tw/%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%8C%97%E6%96%97%E9%8E%AE%E5%8C%97%E6%96%97%E5%9C%8B%E6%B0%91%E5%B0%8F%E5%AD%B8" target="_blank">維基百科 - 北斗國民小學</a></p>
+                <p class="wikipedia-source" lang="en" class="hidden">Source: <a href="https://bdes.chc.edu.tw/" target="_blank">Beidou Elementary School Official Website</a></p>
+
+                <h3 lang="zh">📖 學校概介</h3>
+                <h3 lang="en" class="hidden">📖 School Overview</h3>
+                
+                <p lang="zh">彰化縣北斗鎮北斗國民小學（簡稱北斗國小）是位於彰化縣東南端的北斗鎮市區的學校。校園面積約3公頃，創校於1898年，至今已有一百多年的悠久歷史。</p>
+                <p lang="en" class="hidden">Beidou Elementary School, located in downtown Beidou Township in southeastern Changhua County, has a campus area of approximately 3 hectares. Founded in 1898, it has a history of over a century.</p>
+
+                <h3 lang="zh">🌳 校園特色</h3>
+                <h3 lang="en" class="hidden">🌳 Campus Heritage</h3>
+                
+                <p lang="zh">校園內保有三棵彰化縣政府列管的百年老樹，這些老樹見證了北斗國小一百多年的教育發展，是校園內最珍貴的文化遺產，也象徵著學校堅實的教育根基和永續發展的承諾。</p>
+                <p lang="en" class="hidden">The campus preserves three heritage trees over a century old, officially listed by the Changhua County Government. These ancient trees have witnessed over a century of educational development, serving as the school's most precious cultural heritage, symbolizing the school's solid educational foundation and commitment to sustainable development.</p>
+
+                <h3 lang="zh">🎓 辦學願景</h3>
+                <h3 lang="en" class="hidden">🎓 Educational Philosophy</h3>
+                
+                <p lang="zh">北斗國小秉持「培育品德、激發潛能、樂在學習」的教育理念，通過多元的課程設計和豐富的校園活動，培養學生具備：</p>
+                <p lang="en" class="hidden">Beidou Elementary School adheres to the philosophy of "Building Character, Unleashing Potential, and Joyful Learning," fostering students with:</p>
+
+                <ul style="margin-left: 20px; color: var(--text-light);">
+                    <li lang="zh">優良的品格和公民素養</li>
+                    <li lang="en" class="hidden">Excellent character and civic literacy</li>
+                    <li lang="zh">多元的潛能和創新能力</li>
+                    <li lang="en" class="hidden">Diverse potential and innovative capabilities</li>
+                    <li lang="zh">國際視野和全球競爭力</li>
+                    <li lang="en" class="hidden">International perspective and global competitiveness</li>
+                    <li lang="zh">身心健康和社會責任感</li>
+                    <li lang="en" class="hidden">Physical and mental wellness with social responsibility</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 lang="zh">📞 聯絡我們</h2>
+            <h2 lang="en" class="hidden">📞 Contact Us</h2>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3 lang="zh">📍 位置</h3>
+                    <h3 lang="en" class="hidden">📍 Location</h3>
+                    <p lang="zh">彰化縣北斗鎮</p>
+                    <p lang="en" class="hidden">Beidou Township, Changhua County, Taiwan</p>
+                </div>
+
+                <div class="intro-card">
+                    <h3 lang="zh">🌐 官方網站</h3>
+                    <h3 lang="en" class="hidden">🌐 Official Website</h3>
+                    <p><a href="https://bdes.chc.edu.tw/" target="_blank" style="color: var(--primary); font-weight: 500;">https://bdes.chc.edu.tw/</a></p>
+                </div>
+
+                <div class="intro-card">
+                    <h3 lang="zh">✉️ 尋求協助</h3>
+                    <h3 lang="en" class="hidden">✉️ Get Help</h3>
+                    <p><a href="https://lin.ee/gSI2F9U" target="_blank" style="color: var(--primary); font-weight: 500;" lang="zh">加入LINE好友</a><a href="https://lin.ee/gSI2F9U" target="_blank" style="color: var(--primary); font-weight: 500;" lang="en" class="hidden">Join our LINE</a></p>
+                </div>
+            </div>
+
+            <h3 lang="zh" style="margin-top: 30px;">🔗 相關資源</h3>
+            <h3 lang="en" class="hidden" style="margin-top: 30px;">🔗 Related Resources</h3>
+            
+            <div class="resources-grid">
+                <a href="https://beidou.twrses.org/home" target="_blank" class="resource-link" lang="zh">🌍 雙語資源網</a>
+                <a href="https://beidou.twrses.org/home" target="_blank" class="resource-link" lang="en" class="hidden">🌍 Bilingual Resources</a>
+                
+                <a href="https://fatraceschool.k12ea.gov.tw/frontend/search.html?school=64736215" target="_blank" class="resource-link" lang="zh">🍽️ 今日午餐查詢</a>
+                <a href="https://fatraceschool.k12ea.gov.tw/frontend/search.html?school=64736215" target="_blank" class="resource-link" lang="en" class="hidden">🍽️ Daily Lunch Menu</a>
+                
+                <a href="https://eliteracy.edu.tw/Shorts/xiaohongshu.html" target="_blank" class="resource-link" lang="zh">📱 英語學習資源</a>
+                <a href="https://eliteracy.edu.tw/Shorts/xiaohongshu.html" target="_blank" class="resource-link" lang="en" class="hidden">📱 English Learning</a>
+                
+                <a href="https://www.edu.tw/PrepareEDU/Default.aspx" target="_blank" class="resource-link" lang="zh">🛡️ 全民安全指引</a>
+                <a href="https://www.edu.tw/PrepareEDU/Default.aspx" target="_blank" class="resource-link" lang="en" class="hidden">🛡️ Safety Guidelines</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p lang="zh">&copy; 2026 北斗國民小學 版權所有 | Beidou Elementary School All Rights Reserved</p>
+        <p lang="en" class="hidden">&copy; 2026 Beidou Elementary School. All Rights Reserved.</p>
+        <p lang="zh">官方網站：<a href="https://bdes.chc.edu.tw/" target="_blank" style="color: var(--secondary);">https://bdes.chc.edu.tw/</a></p>
+        <p lang="en" class="hidden">Official Website: <a href="https://bdes.chc.edu.tw/" target="_blank" style="color: var(--secondary);">https://bdes.chc.edu.tw/</a></p>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            // Update all elements with lang attribute
+            const allElements = document.querySelectorAll('[lang]');
+            allElements.forEach(el => {
+                if (el.lang === lang) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Update active button
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Store language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Initialize language on page load
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'zh';
+            switchLang(savedLang);
+        });
+    </script>
+</body>
+</html>
